@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Members · KNU RepGenBio Lab</title>
+  <meta name="description" content="Graduate students at the KNU Reproductive &amp; Genetic Biology Laboratory.">
+  <meta name="theme-color" content="#005f64">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top" class="team">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="../index.html"><img src="../assets/images/logo.jpg" width="1338" height="418" alt="RepGenBio Lab home"></a>
+      <button type="button" hidden class="menu" aria-controls="navigation" aria-expanded="false">
+        <svg aria-hidden="true" class="icon i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg><svg aria-hidden="true" class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg> Menu
+      </button>
+      <nav id="navigation" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <details class="current">
+          <summary>Team <svg aria-hidden="true" class="icon i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="subnav">
+            <a href="../principal-investigator/index.html">Principal Investigator</a>
+            <a href="../members/index.html" aria-current="page">Members</a>
+          </div>
+        </details>
+        <a href="../publications/index.html">Publications</a>
+        <a href="../news/index.html">News</a>
+        <a href="../contact/index.html"><svg aria-hidden="true" class="icon i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 6.7L20.5 6"/></svg> Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap inner">
+      <nav aria-label="Team" class="tabs">
+        <a href="../principal-investigator/index.html">Principal Investigator</a>
+        <a href="../members/index.html" aria-current="page">Members</a>
+      </nav>
+      <h1>Members</h1>
+      <section class="students">
+        <h2>Graduate students</h2>
+        <!-- 구성원 한 명당 article 한 개를 사용합니다. -->
+        <article class="student">
+          <img class="portrait" src="../assets/images/yeju-jeong.jpg" width="651" height="782" alt="Yeju Jeong profile illustration">
+          <div>
+            <h3>Yeju Jeong <span lang="ko">정예주</span></h3>
+            <p class="position">Graduate student, M.S.</p>
+            <p>Department of Immunology<br>School of Medicine, Kyungpook National University</p>
+            <a class="mail" href="mailto:cherr0113@naver.com"><svg aria-hidden="true" class="icon i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 6 8.5 6.7L20.5 6"/></svg> cherr0113@naver.com</a>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <nav class="affiliations" aria-label="Affiliations">
+        <a href="https://im.knu.ac.kr/"><img src="../assets/images/immunology.jpg" width="1024" height="164" alt="KNU Department of Immunology" loading="lazy"></a>
+        <a href="https://med.knu.ac.kr/pages/index.htm"><img src="../assets/images/medicine.jpg" width="750" height="128" alt="KNU School of Medicine" loading="lazy"></a>
+        <a href="https://knu.ac.kr/wbbs/wbbs/main/main.action"><img src="../assets/images/knu.png" width="1024" height="222" alt="Kyungpook National University" loading="lazy"></a>
+      </nav>
+      <div class="credits">
+        <div>
+          <p>Department of Immunology, School of Medicine, Kyungpook National University</p>
+          <p>© 2026 KNU Reproductive &amp; Genetic Biology Laboratory</p>
+        </div>
+        <a href="#top" aria-label="Back to top"><svg aria-hidden="true" class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4M5 11l7-7 7 7"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 모바일 메뉴와 Team 하위 메뉴
+    const toggle = document.querySelector('.menu');
+    const team = document.querySelector('#navigation details');
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') !== 'true');
+      team.open = false;
+    });
+    function closeMenus(event) {
+      if (!team.contains(event.target)) team.open = false;
+      if (!event.target.closest('.bar')) toggle.setAttribute('aria-expanded', 'false');
+    }
+    document.addEventListener('click', closeMenus);
+    document.addEventListener('focusin', closeMenus);
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      if (team.open) {
+        team.open = false;
+        team.querySelector('summary').focus();
+      } else if (toggle.getAttribute('aria-expanded') === 'true') {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    });
+  </script>
+</body>
+</html>
